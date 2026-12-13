@@ -6,6 +6,26 @@ history matches the page's.
 
 ## 2026-12-13
 
+- Second check of every state, against primary sources only. Rows whose sources opened carry `date_checked`
+  2026-12-13; rows whose sources were blocked or timed out (Alaska, Connecticut, Delaware, Idaho, Indiana, Kansas,
+  Kentucky, Louisiana, Maine, Mississippi, Missouri, Montana, Nebraska, New Mexico, North Carolina, North Dakota,
+  Pennsylvania, Texas, Vermont, Virginia, West Virginia) keep 2026-11-07. `extract.py` now reads each state's own
+  "Last checked" date from the page.
+- District of Columbia, tips 2026: Not said yet -> Allowed. Source: D.C. Law 26-189, Fiscal Year 2027 Budget Support
+  Act of 2026, D.C. Code 47-1803.03(e)(3), effective Oct. 2, 2026
+  (https://code.dccouncil.gov/us/dc/council/laws/26-189).
+- District of Columbia, overtime 2026: Not said yet -> Allowed. Same source, 47-1803.03(e)(4).
+- Massachusetts, tips 2025 and 2026: Not checked -> Not allowed. Source: Massachusetts Department of Revenue, TIR 26-4,
+  June 23, 2026 (https://www.mass.gov/technical-information-release/tir-26-4-massachusetts-conformity-to-certain-provisions-in-public-law-no-119-21).
+- Massachusetts, overtime 2025 and 2026: Not checked -> Not allowed. Same source.
+- Utah, tips and overtime 2025: status unchanged (Not allowed); the January 2026 webinar PDF cited before now returns
+  404, so the source is now the Utah State Tax Commission's 2025 TC-40 line-by-line instructions
+  (https://incometax.utah.gov/line-by-line/).
+- No wage tax states: primary sources added for Florida, Nevada, New Hampshire, South Dakota, Tennessee, Washington and
+  Wyoming. None could be opened for Alaska and Texas, so those rows still have no source. The validator now allows a
+  full source (name, URL and date) on "No wage tax" rows and rejects a partial one.
+- Minnesota, Wisconsin, Ohio, Oregon: notes on the page updated; tips and overtime stay Not said yet for 2026.
+
 - First release on GitHub: 51 rows, tips and overtime, tax years 2025 and 2026, copied from the table on
   [overtimekept.com/which-states-tax-tips-and-overtime](https://overtimekept.com/which-states-tax-tips-and-overtime/)
   and its CSV. No status changed. Sources as last checked on November 7, 2026.

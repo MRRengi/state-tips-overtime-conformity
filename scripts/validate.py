@@ -20,8 +20,9 @@ STATES = {
 }
 # A status that states an answer needs a source; the others mean there is none to cite.
 SOURCED = {'Allowed', 'Not allowed', 'Own deduction', 'Own rule', 'Not confirmed yet'}
-UNSOURCED = {'Not said yet', 'Not checked', 'No wage tax'}
-STATUSES = SOURCED | UNSOURCED
+UNSOURCED = {'Not said yet', 'Not checked'}
+OPTIONAL = {'No wage tax'}   # a source if we could open one; then name, URL and date are all needed
+STATUSES = SOURCED | UNSOURCED | OPTIONAL
 GRANTS = {'Allowed', 'Own deduction'}
 DEDUCTIONS = {'tips': '224', 'overtime': '225'}
 YEARS = ('2025', '2026')
@@ -95,6 +96,11 @@ def validate(data_dir=ROOT / 'data', changelog=ROOT / 'CHANGELOG.md', today=None
                         err(f'{cell}: status {st!r} needs the source name')
                     if not sd:
                         err(f'{cell}: status {st!r} needs the source date')
+                elif st in OPTIONAL:
+                    if (url or src or sd) and not (url and src and sd):
+                        err(f'{cell}: status {st!r} has a partial source: give the URL, the source name and its date, or none')
+                    elif url and not url_ok(url):
+                        err(f'{cell}: source URL {url!r} is not a web address')
                 elif url or src or sd:
                     err(f'{cell}: status {st!r} means no source, but source fields are filled')
                 if st in GRANTS and not first:

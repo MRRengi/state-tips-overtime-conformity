@@ -5,6 +5,8 @@
 
 Every status comes from the page's table. The script stops if the page table and the site CSV disagree in any
 tips or overtime cell, or if a cited source URL can't be found in that state's source lines on the page.
+date_checked is the "Last checked" date in each state's details on the page; if a state has none, the page-wide
+"most recently on" date is used.
 Writes data/state-conformity.csv (one row per state and D.C.) and data/state-conformity-long.csv (one row per
 state, deduction and year). Standard library only.
 """
@@ -18,6 +20,12 @@ YEARS = ['2025', '2026']
 GRANTS = {'Allowed', 'Own deduction'}
 MONTHS = {m: i for i, m in enumerate(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
                                        'September', 'October', 'November', 'December'], 1)}
+MONTHS.update({m[:3]: i for m, i in list(MONTHS.items())})   # "Dec. 13, 2026" in the state details
+
+
+def state_checked(detail):
+    m = re.search(r'Last checked ([A-Z][a-z]+)\.? (\d{1,2}), (\d{4})', detail or '')
+    return datetime.date(int(m.group(3)), MONTHS[m.group(1)], int(m.group(2))).isoformat() if m else None
 
 
 def read(src):
@@ -51,6 +59,7 @@ def main(page_src=PAGE_URL, csv_src=CSV_URL):
         tds = [plain(t) for t in re.findall(r'<td[^>]*>(.*?)</td>', cells, re.S)]
         detail = re.search(rf'<div class="st-detail" id="{code}-details">(.*?)</div>', page, re.S)
         items = re.findall(r'<li><b>([^<:]+):</b>(.*?)</li>', detail.group(1), re.S) if detail else []
+        state_date = state_checked(detail.group(1) if detail else None) or checked
         row = {'state': name, 'state_code': code.upper()}
         for key, label, section, offset in DEDUCTIONS:
             first = ''
@@ -74,9 +83,9 @@ def main(page_src=PAGE_URL, csv_src=CSV_URL):
                 row[f'{key}_{year}_source_date'] = s['source_date']
                 long.append({'state': name, 'state_code': code.upper(), 'deduction': key, 'irc_section': section,
                              'tax_year': year, 'status': status, 'source': source, 'source_url': url,
-                             'source_date': s['source_date'], 'date_checked': checked})
+                             'source_date': s['source_date'], 'date_checked': state_date})
             row[f'{key}_first_allowed_year'] = first
-        row['date_checked'] = checked
+        row['date_checked'] = state_date
         wide.append(row)
 
     for name, data in (('state-conformity.csv', wide), ('state-conformity-long.csv', long)):
@@ -85,7 +94,7 @@ def main(page_src=PAGE_URL, csv_src=CSV_URL):
             w.writeheader()
             w.writerows(data)
     print(f'wrote data/state-conformity.csv ({len(wide)} rows) and data/state-conformity-long.csv ({len(long)} rows); '
-          f'checked {checked}')
+          f'newest check {max(r["date_checked"] for r in wide)}')
 
 
 if __name__ == '__main__':

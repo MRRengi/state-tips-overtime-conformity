@@ -13,14 +13,15 @@ on overtimekept.com, in a form that is easy to reuse and cite. Every change is a
 
 ## The answers at a glance
 
-How the 51 jurisdictions answer, as last checked on November 7, 2026:
+How the 51 jurisdictions answer, as of the check of December 13, 2026 (each row's `date_checked` gives the date its
+sources were last opened):
 
-| Deduction and year | Allowed | Own deduction | Not allowed | Not said yet | Not checked | No wage tax |
-|---|---|---|---|---|---|---|
-| Tips, 2025 | 7 | 0 | 22 | 12 | 1 | 9 |
-| Tips, 2026 | 8 | 1 | 11 | 21 | 1 | 9 |
-| Overtime, 2025 | 7 | 0 | 22 | 12 | 1 | 9 |
-| Overtime, 2026 | 5 | 2 | 12 | 22 | 1 | 9 |
+| Deduction and year | Allowed | Own deduction | Not allowed | Not said yet | No wage tax |
+|---|---|---|---|---|---|
+| Tips, 2025 | 7 | 0 | 23 | 12 | 9 |
+| Tips, 2026 | 9 | 1 | 12 | 20 | 9 |
+| Overtime, 2025 | 7 | 0 | 23 | 12 | 9 |
+| Overtime, 2026 | 6 | 2 | 13 | 21 | 9 |
 
 ## Files
 
@@ -59,8 +60,8 @@ Both are UTF-8 CSV with a header line and hold the same facts.
 | Own deduction | the state has its own deduction with a different cap or rules (Alabama and Georgia) | yes |
 | Not allowed | the state says the federal deduction doesn't apply | yes |
 | Not said yet | no statement found either way; this doesn't mean the income is taxed | no |
-| Not checked | the state's site couldn't be read yet (Massachusetts) | no |
-| No wage tax | the state doesn't tax wages, so the question doesn't arise | no |
+| Not checked | the state's site couldn't be read yet; no row uses it since Massachusetts was added on December 13, 2026 | no |
+| No wage tax | the state doesn't tax wages, so the question doesn't arise | when one could be opened: the constitution, statute or revenue department page (none yet for Alaska and Texas) |
 
 The source page also uses "Own rule" and "Not confirmed yet" for the senior and car loan deductions. The validator
 accepts them in case a tips or overtime answer ever needs them.
@@ -74,8 +75,10 @@ cell and that each cited address is among the sources the page names for that st
 typed by hand. The page explains the split and unusual states (Colorado, Hawaii, Arizona, Georgia, Alabama, Michigan,
 Indiana, New York, Kentucky, South Carolina, D.C.) in more detail.
 
-`date_checked` is the date the page gives for its most recent check of the states, November 7, 2026. The page says
-every state was checked in November 2026. Laws change: check the source for the year you file before relying on a row.
+`date_checked` is the "Last checked" date in the state's details on the page. Every state was checked in November 2026,
+most recently on November 7. On December 13, 2026 the states were checked again; where a state's sources wouldn't open
+that day (bot blocks or timeouts), its row keeps 2026-11-07 and the page says so. Laws change: check the source for the
+year you file before relying on a row.
 
 ## Checks
 
@@ -86,7 +89,7 @@ python -m unittest discover -s tests -v
 
 The validator fails if there aren't exactly 51 rows (the 50 states and D.C. once each), if a status isn't one of the
 list above, if an answer that needs a source lacks a name, a web address or a date (or an answer without one has
-them), if a date isn't a real YYYY-MM-DD date, if the effective year doesn't follow from the statuses, if the two files
+them, or a "No wage tax" answer has only part of a source), if a date isn't a real YYYY-MM-DD date, if the effective year doesn't follow from the statuses, if the two files
 disagree, or if the changelog isn't dated newest first. The tests break each of these on purpose and expect the
 validator to catch it. GitHub Actions runs both on every push, on Python 3.12 and 3.14.
 

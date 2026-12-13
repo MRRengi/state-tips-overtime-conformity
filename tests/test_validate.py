@@ -77,6 +77,22 @@ class Catches(unittest.TestCase):
             r['tips_2026_source_url'] = 'https://example.gov/'
         self.expect(self.broken(f), 'means no source')
 
+    def test_partial_source_on_no_wage_tax(self):
+        def f(rows):
+            r = next(r for r in rows if r['tips_2025_status'] == 'No wage tax' and r['tips_2025_source_url'])
+            r['tips_2025_source'] = ''
+        self.expect(self.broken(f), 'partial source')
+
+    def test_no_wage_tax_without_source_is_allowed(self):
+        def f(rows):
+            r = next(r for r in rows if r['tips_2025_status'] == 'No wage tax' and r['tips_2025_source_url'])
+            for y in ('2025', '2026'):
+                for k in ('tips', 'overtime'):
+                    for x in ('source', 'source_url', 'source_date'):
+                        r[f'{k}_{y}_{x}'] = ''
+        errors = [e for e in self.broken(f) if 'state-conformity.csv line' in e and 'long' not in e]
+        self.assertEqual(errors, [])
+
     def test_bad_date(self):
         def f(rows): rows[0]['date_checked'] = '2026-13-01'
         self.expect(self.broken(f), 'date_checked')
