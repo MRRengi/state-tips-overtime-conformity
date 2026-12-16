@@ -4,6 +4,19 @@ Dated changes to the data, newest first. A status change names the state, the de
 status and the source. Wording changes on the source page that leave every status as it was are listed too, so the
 history matches the page's.
 
+## 2026-12-16
+
+- Virginia, tips and overtime, 2025 and 2026: Not said yet -> Not allowed. Source: Virginia Tax, "H.R. 1 and its Impact
+  on Virginia Tax Conformity", Sept. 16, 2025, slide 10
+  (https://sfac.virginia.gov/pdf/committee_meeting_presentations/2025/Interim/09162025_No2_Tax%20Presentation.pdf).
+  This corrects an error: the statement was already public when the row said "Not said yet".
+- West Virginia, tips and overtime, 2025 and 2026: Not said yet -> Not allowed. Source: West Virginia Tax and Revenue
+  Department, fiscal note on SB 492, requested Jan. 19, 2026
+  (https://www.wvlegislature.gov/Fiscalnotes/FN(2)/fnsubmit_recordview1.cfm?RecordID=954517488). Also a correction.
+- Louisiana, Maine, Nebraska, North Dakota and Texas: checked again, every status unchanged; `date_checked` is now
+  2026-12-16. Texas now has a source (Texas.gov).
+- The other 14 states listed under 2026-12-13 still keep 2026-11-07.
+
 ## 2026-12-13
 
 - Second check of every state, against primary sources only. Rows whose sources opened carry `date_checked`

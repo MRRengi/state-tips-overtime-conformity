@@ -13,15 +13,15 @@ on overtimekept.com, in a form that is easy to reuse and cite. Every change is a
 
 ## The answers at a glance
 
-How the 51 jurisdictions answer, as of the check of December 13, 2026 (each row's `date_checked` gives the date its
+How the 51 jurisdictions answer, as of the check of December 16, 2026 (each row's `date_checked` gives the date its
 sources were last opened):
 
 | Deduction and year | Allowed | Own deduction | Not allowed | Not said yet | No wage tax |
 |---|---|---|---|---|---|
-| Tips, 2025 | 7 | 0 | 23 | 12 | 9 |
-| Tips, 2026 | 9 | 1 | 12 | 20 | 9 |
-| Overtime, 2025 | 7 | 0 | 23 | 12 | 9 |
-| Overtime, 2026 | 6 | 2 | 13 | 21 | 9 |
+| Tips, 2025 | 7 | 0 | 25 | 10 | 9 |
+| Tips, 2026 | 9 | 1 | 14 | 18 | 9 |
+| Overtime, 2025 | 7 | 0 | 25 | 10 | 9 |
+| Overtime, 2026 | 6 | 2 | 15 | 19 | 9 |
 
 ## Files
 
@@ -76,8 +76,8 @@ typed by hand. The page explains the split and unusual states (Colorado, Hawaii,
 Indiana, New York, Kentucky, South Carolina, D.C.) in more detail.
 
 `date_checked` is the "Last checked" date in the state's details on the page. Every state was checked in November 2026,
-most recently on November 7. On December 13, 2026 the states were checked again; where a state's sources wouldn't open
-that day (bot blocks or timeouts), its row keeps 2026-11-07 and the page says so. Laws change: check the source for the
+most recently on November 7. The states were checked again on December 13 and 16, 2026; where a state's sources wouldn't
+open on those days (bot blocks or timeouts), its row keeps 2026-11-07 and the page says so. Laws change: check the source for the
 year you file before relying on a row.
 
 ## Checks

@@ -6,7 +6,7 @@
 Every status comes from the page's table. The script stops if the page table and the site CSV disagree in any
 tips or overtime cell, or if a cited source URL can't be found in that state's source lines on the page.
 date_checked is the "Last checked" date in each state's details on the page; if a state has none, the page-wide
-"most recently on" date is used.
+latest "checked again" date is used.
 Writes data/state-conformity.csv (one row per state and D.C.) and data/state-conformity-long.csv (one row per
 state, deduction and year). Standard library only.
 """
@@ -45,7 +45,7 @@ def main(page_src=PAGE_URL, csv_src=CSV_URL):
     site = list(csv.DictReader(io.StringIO(read(csv_src))))
 
     # The date the page gives for its most recent check of the states.
-    m = re.search(r'most recently on ([A-Z][a-z]+) (\d{1,2}), (\d{4})', page)
+    m = re.search(r'checked again (?:most recently )?on (?:[A-Z][a-z]+ \d{1,2} and )?([A-Z][a-z]+) (\d{1,2}), (\d{4})', page)
     checked = datetime.date(int(m.group(3)), MONTHS[m.group(1)], int(m.group(2))).isoformat()
 
     rows = re.findall(r'<tr id="([a-z]{2})"[^>]*><th[^>]*><a[^>]*>([^<]+)</a></th>(.*?)</tr>', page, re.S)
